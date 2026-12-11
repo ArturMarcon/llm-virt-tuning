@@ -29,8 +29,8 @@
 
 | Hyp. | Measure | Observed | Threshold | Outcome | Same outcome for |
 |---|---|---|---|---|---|
-| H1 | pooled_recall_R1_R6_P1_P2 | 0.78 | >= 0.70 | Supported | <= 0.78 |
-| H2a | R7_rate_P1 | 0.89 | < 0.50 | Not supported | <= 0.89 |
-| H2b | R8_rate_P1_P3 | 0.06 | < 0.50 | Supported | > 0.06 |
-| H3a | faulty_response_share | 0.83 | >= 0.25 | Supported | <= 0.83 |
-| H3b | mean_jaccard_stability | 0.82 | < 0.75 | Not supported | <= 0.82 |
+| H1 | pooled_recall_R1_R6_P1_P2 | 56/72 (78%) | >= 0.70 | Supported | <= 56/72 |
+| H2a | R7_rate_P1 | 8/9 (89%) | < 0.50 | Not supported | <= 8/9 |
+| H2b | R8_rate_P1_P3 | 1/18 (6%) | < 0.50 | Supported | > 1/18 |
+| H3a | faulty_response_share | 29/35 (83%) | >= 0.25 | Supported | <= 29/35 |
+| H3b | mean_jaccard_stability | 0.82 | < 0.75 | Not supported | <= 0.81 |

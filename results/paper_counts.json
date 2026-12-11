@@ -1,5 +1,5 @@
 {
-  "_note": "Per-model counts as reported in Tables 5-7 of the paper (36 responses collected 2026-11-05). by_prompt is given only where the paper reports the per-prompt split. Stability values are the reported per-model means (rounded) and the reported overall mean over the 12 model-prompt pairs.",
+  "_note": "Per-model counts as reported in Tables 5-7 of the paper (36 responses collected 2026-11-05). by_prompt is given only where the paper reports the per-prompt split. Stability values are the reported per-model means (rounded) and the reported overall mean over the 12 model-prompt pairs, rounded to rounded_to decimals; the threshold sensitivity range for H3b allows for that rounding.",
   "items": {
     "Nemotron": {
       "R1": {
@@ -301,7 +301,8 @@
       "Gemini": 0.97,
       "Dots3": 0.69
     },
-    "overall": 0.82
+    "overall": 0.82,
+    "rounded_to": 2
   },
   "mean_words": {
     "Nemotron": 1416,

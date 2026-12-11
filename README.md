@@ -31,7 +31,7 @@ This command recomputes pooled recall, item rates, directive-level and response-
 
 ## Running the study
 
-1. Fill in the software versions in `prompts/context.md`. The collector refuses to run while `TODO` markers remain.
+1. Check the hardware and software description in `prompts/context.md`. If you run the study for a different server, edit it to match, and adjust the rubric and evidence base if the measurements differ.
 2. Set the API keys and collect the responses:
    ```bash
    export OPENROUTER_API_KEY=...   # Nemotron, Dots3

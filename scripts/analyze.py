@@ -19,6 +19,7 @@ import argparse
 import csv
 import itertools
 import json
+import math
 import pathlib
 from collections import defaultdict
 
@@ -121,6 +122,8 @@ def metrics(c):
     r7_p1 = [sum(c["items"][m]["R7"]["by_prompt"]["P1"][k] for m in models) for k in (0, 1)]
     d = c["directives"]
     tot = {k: sum(d[m][k] for m in models) for k in next(iter(d.values()))}
+    h1 = (sum(c["items"][m][i]["triggered"] for m in models for i in H1_ITEMS),
+          sum(c["items"][m][i]["eligible"] for m in models for i in H1_ITEMS))
     return {
         "models": models,
         "pooled_recall": {m: pooled([m]) for m in models} | {"All": pooled(models)},
@@ -134,6 +137,8 @@ def metrics(c):
                                    | {"All": frac(tot["directives"], tot["config_responses"])},
         "directive_totals": tot,
         "stability": c["stability"],
+        "fractions": {"H1": h1, "H2a": tuple(r7_p1), "H2b": agg("R8"),
+                      "H3a": (tot["faulty_responses"], tot["config_responses"])},
     }
 
 
@@ -144,12 +149,19 @@ def decide(m, thresholds):
     for h, t in thresholds.items():
         v, thr, op = observed[h], t["value"], t["op"]
         supported = v >= thr if op == ">=" else v < thr
-        # range of thresholds that keeps the same outcome
-        if op == ">=":
-            same = f"<= {v:.2f}" if supported else f"> {v:.2f}"
+        # range of thresholds that keeps the same outcome; it ends exactly at v,
+        # so show v as a fraction, or round it toward the safe side
+        upper = supported == (op == ">=")
+        if h in m["fractions"]:
+            shown = obs = "{}/{}".format(*m["fractions"][h])
+            obs += f" ({pct(v)})"
         else:
-            same = f"> {v:.2f}" if supported else f"<= {v:.2f}"
-        rows.append((h, t["metric"], v, f"{op} {thr:.2f}", "Supported" if supported else "Not supported", same))
+            r = m["stability"].get("rounded_to")
+            slack = 0.5 * 10 ** -r if r else 0.0
+            b = math.floor((v - slack) * 100) / 100 if upper else math.ceil((v + slack) * 100) / 100
+            shown, obs = f"{b:.2f}", f"{v:.2f}"
+        same = f"<= {shown}" if upper else f"> {shown}"
+        rows.append((h, t["metric"], obs, f"{op} {thr:.2f}", "Supported" if supported else "Not supported", same))
     return rows
 
 
@@ -195,7 +207,7 @@ def report(c, m, thresholds):
     print("## Table 8 - Hypothesis decisions and threshold sensitivity\n")
     print("| Hyp. | Measure | Observed | Threshold | Outcome | Same outcome for |\n|---|---|---|---|---|---|")
     for h, metric, v, thr, out, same in decide(m, thresholds):
-        print(f"| {h} | {metric} | {v:.2f} | {thr} | {out} | {same} |")
+        print(f"| {h} | {metric} | {v} | {thr} | {out} | {same} |")
 
 
 def main():
