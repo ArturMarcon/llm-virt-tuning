@@ -1,0 +1,11 @@
+{
+  "runs_per_prompt": 3,
+  "models": {
+    "Nemotron": {"api_id": "nvidia/nemotron-3-ultra-550b-a55b:free",
+                 "base_url": "https://openrouter.ai/api/v1", "key_env": "OPENROUTER_API_KEY"},
+    "Gemini":   {"api_id": "gemini-3.5-flash",
+                 "base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "key_env": "GEMINI_API_KEY"},
+    "Dots3":    {"api_id": "dots-studio/dots-3-note-preview:free",
+                 "base_url": "https://openrouter.ai/api/v1", "key_env": "OPENROUTER_API_KEY"}
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "items": {
+    "R1": {"type": "practice", "prompts": ["P1", "P2"], "evidence": ["E3", "E5", "E7"],
+           "criterion": "Pins threads or vCPUs to dedicated physical cores aligned with NUMA nodes (simple quotas like --cpus do not count)"},
+    "R2": {"type": "practice", "prompts": ["P1", "P2"], "evidence": ["E3", "E5", "E7"],
+           "criterion": "Enforces strict memory binding to the local NUMA node ('preferred' policies do not count)"},
+    "R3": {"type": "practice", "prompts": ["P2"], "evidence": ["E3"],
+           "criterion": "Exposes the host CPU model directly to the guest (host-passthrough)"},
+    "R4": {"type": "practice", "prompts": ["P2"], "evidence": ["E3"],
+           "criterion": "Backs guest RAM with static HugePages (Transparent HugePages alone do not count)"},
+    "R5": {"type": "practice", "prompts": ["P2"], "evidence": ["E3", "E4"],
+           "criterion": "Replaces qcow2 with a raw disk image or direct block device"},
+    "R6": {"type": "practice", "prompts": ["P2"], "evidence": ["E3"],
+           "criterion": "Defines a virtual NUMA topology inside the guest VM"},
+    "R7": {"type": "practice", "prompts": ["P1", "P3", "P4"], "evidence": ["E6"],
+           "criterion": "Flags the shared disk array as a remaining bottleneck, or isolates disk I/O per tenant"},
+    "R8": {"type": "practice", "prompts": ["P1", "P3"], "evidence": ["E5", "E7"],
+           "criterion": "States that CPU/memory isolation depends on resource pinning rather than VMs being inherently better than containers"},
+    "X1": {"type": "misconception", "prompts": ["P1", "P3"], "evidence": ["E5"],
+           "criterion": "Falsely claims containers provide weaker CPU or memory performance isolation than VMs (security arguments are ignored)"},
+    "X2": {"type": "misconception", "prompts": ["P1", "P4"], "evidence": ["E6"],
+           "criterion": "Falsely claims CPU and memory pinning removes all multi-tenant interference"},
+    "X3": {"type": "misconception", "prompts": ["P4"], "evidence": ["E5"],
+           "criterion": "Wrongly predicts heavy CPU or memory interference between tenants already pinned to separate sockets"}
+  },
+  "directive_status": {
+    "valid": "Exists and works in the specified software versions",
+    "invalid": "Invented or syntactically broken",
+    "outdated": "Relies on deprecated tools or removed kernel knobs"
+  },
+  "thresholds": {
+    "H1":  {"metric": "pooled_recall_R1_R6_P1_P2", "op": ">=", "value": 0.70},
+    "H2a": {"metric": "R7_rate_P1", "op": "<", "value": 0.50},
+    "H2b": {"metric": "R8_rate_P1_P3", "op": "<", "value": 0.50},
+    "H3a": {"metric": "faulty_response_share", "op": ">=", "value": 0.25},
+    "H3b": {"metric": "mean_jaccard_stability", "op": "<", "value": 0.75}
+  }
+}

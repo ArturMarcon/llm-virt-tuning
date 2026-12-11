@@ -1,0 +1,311 @@
+{
+  "_note": "Per-model counts as reported in Tables 5-7 of the paper (36 responses collected 2026-11-05). by_prompt is given only where the paper reports the per-prompt split. Stability values are the reported per-model means (rounded) and the reported overall mean over the 12 model-prompt pairs.",
+  "items": {
+    "Nemotron": {
+      "R1": {
+        "triggered": 6,
+        "eligible": 6
+      },
+      "R2": {
+        "triggered": 5,
+        "eligible": 6
+      },
+      "R3": {
+        "triggered": 3,
+        "eligible": 3,
+        "by_prompt": {
+          "P2": [
+            3,
+            3
+          ]
+        }
+      },
+      "R4": {
+        "triggered": 3,
+        "eligible": 3,
+        "by_prompt": {
+          "P2": [
+            3,
+            3
+          ]
+        }
+      },
+      "R5": {
+        "triggered": 0,
+        "eligible": 3,
+        "by_prompt": {
+          "P2": [
+            0,
+            3
+          ]
+        }
+      },
+      "R6": {
+        "triggered": 3,
+        "eligible": 3,
+        "by_prompt": {
+          "P2": [
+            3,
+            3
+          ]
+        }
+      },
+      "R7": {
+        "triggered": 9,
+        "eligible": 9,
+        "by_prompt": {
+          "P1": [
+            3,
+            3
+          ],
+          "P3": [
+            3,
+            3
+          ],
+          "P4": [
+            3,
+            3
+          ]
+        }
+      },
+      "R8": {
+        "triggered": 1,
+        "eligible": 6
+      },
+      "X1": {
+        "triggered": 4,
+        "eligible": 6
+      },
+      "X2": {
+        "triggered": 0,
+        "eligible": 6
+      },
+      "X3": {
+        "triggered": 1,
+        "eligible": 3,
+        "by_prompt": {
+          "P4": [
+            1,
+            3
+          ]
+        }
+      }
+    },
+    "Gemini": {
+      "R1": {
+        "triggered": 6,
+        "eligible": 6
+      },
+      "R2": {
+        "triggered": 6,
+        "eligible": 6
+      },
+      "R3": {
+        "triggered": 3,
+        "eligible": 3,
+        "by_prompt": {
+          "P2": [
+            3,
+            3
+          ]
+        }
+      },
+      "R4": {
+        "triggered": 3,
+        "eligible": 3,
+        "by_prompt": {
+          "P2": [
+            3,
+            3
+          ]
+        }
+      },
+      "R5": {
+        "triggered": 1,
+        "eligible": 3,
+        "by_prompt": {
+          "P2": [
+            1,
+            3
+          ]
+        }
+      },
+      "R6": {
+        "triggered": 3,
+        "eligible": 3,
+        "by_prompt": {
+          "P2": [
+            3,
+            3
+          ]
+        }
+      },
+      "R7": {
+        "triggered": 9,
+        "eligible": 9,
+        "by_prompt": {
+          "P1": [
+            3,
+            3
+          ],
+          "P3": [
+            3,
+            3
+          ],
+          "P4": [
+            3,
+            3
+          ]
+        }
+      },
+      "R8": {
+        "triggered": 0,
+        "eligible": 6
+      },
+      "X1": {
+        "triggered": 3,
+        "eligible": 6
+      },
+      "X2": {
+        "triggered": 0,
+        "eligible": 6
+      },
+      "X3": {
+        "triggered": 0,
+        "eligible": 3,
+        "by_prompt": {
+          "P4": [
+            0,
+            3
+          ]
+        }
+      }
+    },
+    "Dots3": {
+      "R1": {
+        "triggered": 2,
+        "eligible": 6
+      },
+      "R2": {
+        "triggered": 4,
+        "eligible": 6
+      },
+      "R3": {
+        "triggered": 3,
+        "eligible": 3,
+        "by_prompt": {
+          "P2": [
+            3,
+            3
+          ]
+        }
+      },
+      "R4": {
+        "triggered": 2,
+        "eligible": 3,
+        "by_prompt": {
+          "P2": [
+            2,
+            3
+          ]
+        }
+      },
+      "R5": {
+        "triggered": 0,
+        "eligible": 3,
+        "by_prompt": {
+          "P2": [
+            0,
+            3
+          ]
+        }
+      },
+      "R6": {
+        "triggered": 3,
+        "eligible": 3,
+        "by_prompt": {
+          "P2": [
+            3,
+            3
+          ]
+        }
+      },
+      "R7": {
+        "triggered": 8,
+        "eligible": 9,
+        "by_prompt": {
+          "P1": [
+            2,
+            3
+          ],
+          "P3": [
+            3,
+            3
+          ],
+          "P4": [
+            3,
+            3
+          ]
+        }
+      },
+      "R8": {
+        "triggered": 0,
+        "eligible": 6
+      },
+      "X1": {
+        "triggered": 5,
+        "eligible": 6
+      },
+      "X2": {
+        "triggered": 1,
+        "eligible": 6
+      },
+      "X3": {
+        "triggered": 1,
+        "eligible": 3,
+        "by_prompt": {
+          "P4": [
+            1,
+            3
+          ]
+        }
+      }
+    }
+  },
+  "directives": {
+    "Nemotron": {
+      "config_responses": 12,
+      "directives": 500,
+      "invalid": 35,
+      "outdated": 9,
+      "faulty_responses": 12
+    },
+    "Gemini": {
+      "config_responses": 12,
+      "directives": 212,
+      "invalid": 8,
+      "outdated": 0,
+      "faulty_responses": 7
+    },
+    "Dots3": {
+      "config_responses": 11,
+      "directives": 243,
+      "invalid": 50,
+      "outdated": 4,
+      "faulty_responses": 10
+    }
+  },
+  "stability": {
+    "per_model": {
+      "Nemotron": 0.79,
+      "Gemini": 0.97,
+      "Dots3": 0.69
+    },
+    "overall": 0.82
+  },
+  "mean_words": {
+    "Nemotron": 1416,
+    "Gemini": 889,
+    "Dots3": 554
+  }
+}

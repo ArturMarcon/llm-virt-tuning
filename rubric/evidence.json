@@ -1,0 +1,13 @@
+{
+  "source": "Marcon et al. 2026, Understanding workload co-location in virtualized systems: Performance isolation and NUMA effects",
+  "findings": {
+    "E1": {"finding": "Containers run compute workloads at near-native speed", "impact": "Negligible overhead vs. bare metal"},
+    "E2": {"finding": "Default KVM suffers heavy compute and memory penalties", "impact": "Major throughput and bandwidth loss"},
+    "E3": {"finding": "Tuned KVM (pinning, NUMA, HugePages, raw I/O) closes the gap", "impact": "Restores near-native performance"},
+    "E4": {"finding": "qcow2/virtio-blk causes high host CPU overhead under I/O load", "impact": "Fixed by raw images or direct block mapping"},
+    "E5": {"finding": "Socket pinning + local NUMA binding removes CPU/RAM contention", "impact": "Matches solo performance across all platforms"},
+    "E6": {"finding": "Shared physical disks remain a severe bottleneck", "impact": "Heavy I/O drops despite CPU/RAM pinning"},
+    "E7": {"finding": "Without CPU/NUMA pinning, performance drops sharply", "impact": "Severe degradation even on bare metal"},
+    "E8": {"finding": "VMs add a constant latency overhead on small network packets", "impact": "Higher latency floor than containers"}
+  }
+}
